@@ -1,0 +1,148 @@
+<html>
+<head>
+<title>JavaScript promises</title>
+<style>
+.btnback {
+        background-color: #6495ed; /* Green */
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease;
+        margin-bottom: 100px;
+      }
+      .btnback:hover {
+        background-color: #4169e1;
+      }
+</style>
+<script
+      defer
+      src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-markup.min.js"
+    ></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-coy.css"
+      rel="stylesheet"
+    />
+</head>
+<body>
+<h2>What is a Promise?</h2>
+
+<p>
+  Promises are <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object">objects</a>
+  that represent the eventual outcome of an asynchronous operation. A
+  <code>Promise</code> object can be in one of three states:
+</p>
+
+<ul>
+  <li>
+    <strong>Pending</strong>: The initial state — the operation has not completed yet.
+  </li>
+  <li>
+    <strong>Fulfilled</strong>: The operation has completed successfully, and the promise now has a
+    <em>resolved value</em>. For example, a request's promise might resolve with a
+    <a href="https://developer.mozilla.org/en-US/docs/Glossary/JSON">JSON</a> object as its value.
+  </li>
+  <li>
+    <strong>Rejected</strong>: The operation has failed, and the promise has a reason for the failure.
+    This reason is usually an <code>Error</code> of some kind.
+  </li>
+</ul>
+<h3>Constructing a promise Object</h3>
+<p>Let’s construct a promise! To create a new 
+Promise object, we use the new keyword and the Promise constructor method:</p>
+<pre><code class = "language-javascript">
+const executorFunction = (resolve, reject) => { };
+const myFirstPromise = new Promise(executorFunction);
+</code></pre>
+<p>The Promise constructor method takes a function parameter called the <strong>executor function</strong>, which runs automatically when the constructor is called. The executor function generally starts an asynchronous operation and dictates how the promise should be settled.</p>
+
+<p>
+  The executor function has two function parameters, usually referred to as the
+  <code>resolve()</code> and <code>reject()</code>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions">functions</a>.
+  The <code>resolve()</code> and <code>reject()</code> functions aren't defined by the programmer.
+  When the <code>Promise</code> constructor runs, JavaScript will pass <em>its own</em>
+  <code>resolve()</code> and <code>reject()</code> functions into the executor function.
+</p>
+
+<ul>
+  <li>
+    <code>resolve</code> is a function with one argument. Under the hood, if invoked,
+    <code>resolve()</code> will change the promise's status from <code>pending</code> to
+    <code>fulfilled</code>, and the promise's resolved value will be set to the argument passed
+    into <code>resolve()</code>.
+  </li>
+  <li>
+    <code>reject</code> is a function that takes a reason or error as an argument. Under the hood,
+    if invoked, <code>reject()</code> will change the promise's status from <code>pending</code> to
+    <code>rejected</code>, and the promise's rejection reason will be set to the argument passed
+    into <code>reject()</code>.
+  </li>
+</ul>
+<p>Let’s look at an example executor function in a Promise constructor:</p>
+<pre><code class = "language-javascript">
+const executorFunction = (resolve, reject) => {
+ if (someCondition) {
+     resolve('I resolved!');
+ } else {
+     reject('I rejected!'); 
+ }
+}
+const myFirstPromise = new Promise(executorFunction);
+</code></pre>
+<p>Let's break down what's happening above:</p>
+
+<ul>
+  <li>We declare a variable <code>myFirstPromise</code></li>
+  <li>
+    <code>myFirstPromise</code> is constructed using <code>new Promise()</code>
+    which is the <code>Promise</code> constructor method.
+  </li>
+  <li>
+    <code>executorFunction()</code> is passed to the constructor and has two functions as
+    parameters: <code>resolve</code> and <code>reject</code>.
+  </li>
+  <li>
+    If <code>someCondition</code> evaluates to <code>true</code>, we invoke
+    <code>resolve()</code> with the string <code>'I resolved!'</code>
+  </li>
+  <li>
+    If not, we invoke <code>reject()</code> with the string <code>'I rejected!'</code>
+  </li>
+</ul>
+<p>In our example, myFirstPromise resolves or rejects based on a simple condition, but in practice, promises settle based on the results of asynchronous operations. For example, a database request may be fulfilled with the data from a query or rejected with an error.</p>
+<p>Let's look at more complex example</p>
+<pre><code class = "language-javascript">
+const inventory = {
+  sunglasses: 1900,
+  pants: 1088,
+  bags: 1344
+};
+
+// Write your code below:
+const myExecutor = (resolve, reject) => {
+  if (inventory.sunglasses > 0) {
+    resolve('Sunglasses order processed.');
+  } else {
+    reject('That item is sold out.');
+  }
+}
+
+const orderSunglasses = () => new Promise(myExecutor);
+const orderPromise = orderSunglasses();
+console.log(orderPromise);
+</code></pre>
+<p>Output:</p>
+<p><code>Promise { 'Sunglasses order processed.' }</code></p>
+<p>In this example the function orderSunglasses creates the promise when acivated.</p>
+<p>The variable orderPromise stores the promise</p>
+<button class="btnback" onclick="window.location.href = 'index.html'">
+      Back to Index
+    </button>
+</body>
+</html>
