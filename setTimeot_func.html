@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promises set Timeout</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-coy.css"
+      rel="stylesheet"
+    />
+
+    <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-markup.min.js"></script>
+    <style>
+      .btnback {
+        background-color: #6495ed; /* Green */
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease;
+        margin-bottom: 100px;
+      }
+      .btnback:hover {
+        background-color: #4169e1;
+      }
+    </style>
+  
+  </head>
+<body>
+<h2>The Node setTimeout() Function</h2>
+<p><p>
+  Knowing how to construct a promise is useful, but most of the time, knowing how to <em>consume</em>, or use, promises will be key. Rather than constructing promises, we often need to handle <code>Promise</code> objects returned to us as the result of an asynchronous operation. These promises will start off pending, but eventually settle.
+</p>
+
+<p>
+  Moving forward, we'll be simulating this by providing functions that return promises that settle after some time. To accomplish this, we'll be using <code>setTimeout()</code>. <code>setTimeout()</code> is a Node API (a comparable API is provided by web browsers) that uses callback functions to schedule tasks to be performed after a delay. <code>setTimeout()</code> has two parameters: a callback function and a delay in milliseconds.
+</p>
+<pre><code class = "language-javascript">
+const delayedHello = () => {
+  console.log('Hi! This is an asynchronous greeting!');
+};
+
+setTimeout(delayedHello, 2000);
+</code></pre>
+<p>
+  Here, we invoke <code>setTimeout()</code> with the callback function <code>delayedHello()</code> and <code>2000</code>. In at least two seconds, <code>delayedHello()</code> will be invoked. But why is it "at least" two seconds and not exactly two seconds?
+</p>
+
+<p>
+  This delay is performed asynchronously — the rest of our program won't stop executing during the delay. Asynchronous JavaScript uses something called the <em>event loop</em>. After two seconds, <code>delayedHello()</code> is added to a line of code waiting to be run. Before it can run, any synchronous code from the program will run. Next, any code in front of it in the line will run. This means it might be more than two seconds before <code>delayedHello()</code> is actually executed.
+</p>
+
+<p>
+  Let's look at how we'll be using <code>setTimeout()</code> to construct asynchronous promises:
+</p>
+<pre><code class = "language-javascript">
+const returnPromiseFunction = () => {
+  return new Promise((resolve, reject) => {
+    setTimeout(( ) => {resolve('I resolved!')}, 1000);
+  });
+};
+
+const prom = returnPromiseFunction();
+</code></pre>
+<p>
+  In the example code, we invoked <code>returnPromiseFunction()</code>, which returns a promise. We assigned that promise to the variable <code>prom</code>. Similar to the asynchronous promises we may encounter in production code, <code>prom</code> will initially have a status of pending.
+</p>
+<h3>Consuming Promises</h3>
+<p>
+  The initial state of an asynchronous promise is <code>pending</code>, but we have a guarantee that it will settle. How do we tell the computer what should happen then? Promise objects come with an aptly named <code>.then()</code> method. It allows us to say, "I have a promise, when it settles, <strong>then</strong> here's what I want to happen…"
+</p>
+
+<p>
+  In the case of our dishwasher promise, the dishwasher will run <strong>then</strong>:
+</p>
+<p><p>
+  The initial state of an asynchronous promise is <code>pending</code>, but we have a guarantee that it will settle. How do we tell the computer what should happen then? Promise objects come with an aptly named <code>.then()</code> method. It allows us to say, "I have a promise, when it settles, <strong>then</strong> here's what I want to happen…"
+</p>
+
+<p>
+  In the case of our dishwasher promise, the dishwasher will run <strong>then</strong>:
+</p>
+<ul>
+  <li>If our promise rejects, this means we have dirty dishes, and we'll add soap and run the dishwasher again.</li>
+  <li>If our promise fulfills, this means we have clean dishes, and we'll put the dishes away.</li>
+</ul>
+
+<p>
+  <code>.then()</code> is a higher-order function — it takes two callback functions as arguments. We refer to these callbacks as <em>handlers</em>. When the promise settles, the appropriate handler will be invoked with that settled value.
+</p>
+
+<ul>
+  <li>The first handler, sometimes called <code>onFulfilled</code>, is a <em>success handler</em>, and it should contain the logic for the promise resolving.</li>
+  <li>The second handler, sometimes called <code>onRejected</code>, is a <em>failure handler</em>, and it should contain the logic for the promise rejecting.</li>
+</ul>
+<p>
+  We can invoke <code>.then()</code> with one, both, or neither handler! This allows for flexibility, but it can also make for tricky debugging. If the appropriate handler is not provided, instead of throwing an error, <code>.then()</code> will just return a promise with the same settled value as the promise it was called on. One important feature of <code>.then()</code> is that it always returns a promise. We'll return to this in more detail in a later exercise and explore why it's so important.
+</p>
+<img src = "promise_illustration.png" alt = "promise illustration" width = "600px"/>
+<br>
+ <button class="btnback" onclick="window.location.href = 'index.html'">
+      Back to Index
+    </button>
+</body>
+</html>
