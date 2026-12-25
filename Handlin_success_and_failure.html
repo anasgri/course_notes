@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promises 3</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-coy.css"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-markup.min.js"
+    ></script>
+    <style>
+      .btnback {
+        background-color: #6495ed;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease;
+        margin-bottom: 100px;
+      }
+      .btnback:hover {
+        background-color: #4169e1;
+      }
+.advert {
+background-color: #99CCFF;
+border: 1px solid black;
+padding: 10px 5px;
+border-radius: 1px;
+}
+    </style>
+  </head>
+<body>
+<h1>Success and Failure Callback Functions</h1>
+<p>
+  To handle a "successful" promise, or a promise that resolved, we invoke <code>.then()</code> on the promise, passing in a success handler callback function:
+</p>
+
+<pre><code class="language-javascript">const prom = new Promise((resolve, reject) =&gt; {
+  resolve('Yay!');
+});
+
+const handleSuccess = (resolvedValue) =&gt; {
+  console.log(resolvedValue);
+};
+
+prom.then(handleSuccess); // Prints: 'Yay!'</code></pre>
+
+<p>Let's break down what's happening in the example code:</p>
+
+<ul>
+  <li><code>prom</code> is a promise which will resolve to <code>'Yay!'</code>.</li>
+  <li>We define a function, <code>handleSuccess()</code>, which prints the argument passed to it.</li>
+  <li>We invoke <code>prom</code>'s <code>.then()</code> function passing in our <code>handleSuccess()</code> function.</li>
+  <li>Since <code>prom</code> resolves, <code>handleSuccess()</code> is invoked with <code>prom</code>'s resolved value, <code>'Yay'</code>, so <code>'Yay'</code> is logged to the console.</li>
+</ul>
+
+<p>
+  With typical promise consumption, we won't know whether a promise will resolve or reject, so we'll need to provide the logic for either case. We can pass both a success callback and a failure callback to <code>.then()</code>.
+</p>
+<pre><code class="language-javascript">let prom = new Promise((resolve, reject) =&gt; {
+  let num = Math.random();
+  if (num &lt; .5 ){
+    resolve('Yay!');
+  } else {
+    reject('Ohhh noooo!');
+  }
+});
+
+const handleSuccess = (resolvedValue) =&gt; {
+  console.log(resolvedValue);
+};
+
+const handleFailure = (rejectionReason) =&gt; {
+  console.log(rejectionReason);
+};
+
+prom.then(handleSuccess, handleFailure);</code></pre>
+<p>Let's break down what's happening in the example code:</p>
+
+<ul>
+  <li><code>prom</code> is a promise which will randomly either resolve with <code>'Yay!'</code> or reject with <code>'Ohhh noooo!'</code>.</li>
+  <li>We pass two handler functions to <code>.then()</code>. The first will be invoked with <code>'Yay!'</code> if the promise resolves, and the second will be invoked with <code>'Ohhh noooo!'</code> if the promise rejects.</li>
+</ul>
+
+<p class = "advert">
+Note: The success callback is sometimes called the "success handler function" or the <code>onFulfilled</code> function. The failure callback is sometimes called the "failure handler function" or the <code>onRejected</code> function.</p>
+<button class="btnback" onclick="window.location.href = 'index.html'">
+      Back to beginning
+    </button>
+</body>
+</html>
